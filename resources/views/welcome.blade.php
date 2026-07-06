@@ -54,15 +54,25 @@
     <header id="header" class="header fixed-top d-flex align-items-center">
         <div class="d-flex align-items-center justify-content-between container">
             <a href="{{ url('/') }}" class="logo d-flex align-items-center">
-                <img src="{{ asset('template/assets/img/logo.png') }}" alt="">
                 <span class="d-none d-lg-block">Fuzzy DSS</span>
             </a>
             <nav class="header-nav ms-auto">
                 <ul class="d-flex align-items-center">
                     @auth
-                        <li class="nav-item">
-                            <a class="nav-link nav-icon" href="{{ url('/home') }}">Dashboard</a>
-                        </li>
+                        @if (auth()->user()->role == 'admin')
+                            <li class="nav-item">
+                                <a class="nav-link nav-icon" href="{{ route('admin.dashboard') }}">Dashboard Admin</a>
+                            </li>
+                        @elseif(auth()->user()->role == 'kepala_desa')
+                            <li class="nav-item">
+                                <a class="nav-link nav-icon" href="{{ route('kepala_desa.dashboard') }}">Dashboard Kepala
+                                    Desa</a>
+                            </li>
+                        @else
+                            <li class="nav-item">
+                                <a class="nav-link nav-icon" href="{{ url('/home') }}">Dashboard</a>
+                            </li>
+                        @endif
                     @else
                         <li class="nav-item">
                             <a class="btn btn-primary ms-3" href="{{ route('login') }}">Masuk</a>
@@ -79,8 +89,8 @@
                 <div class="row justify-content-center">
                     <div class="col-lg-8 d-flex flex-column align-items-center justify-content-center">
                         <h1 class="hero-title display-4 mb-3">Sistem Pendukung Keputusan</h1>
-                        <h2 class="h3 text-muted mb-4">Intervensi Stunting Prioritas Menggunakan Metode<br><strong>Fuzzy
-                                - TOPSIS</strong></h2>
+                        <h2 class="h3 text-muted mb-4">Intervensi Stunting Prioritas Menggunakan
+                            Metode<br><strong>Logika Fuzzy</strong></h2>
                         <p class="lead mb-3 w-75">
                             Platform digital untuk membantu pengambilan keputusan strategis dalam penanganan stunting
                             secara efektif, efisien, dan tepat sasaran.

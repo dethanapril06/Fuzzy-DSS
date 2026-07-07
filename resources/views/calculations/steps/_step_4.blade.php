@@ -1,12 +1,12 @@
-<!-- Step 4: Agregasi Akhir -->
+<!-- Step 4: Preferensi -->
 <div class="table-responsive my-3">
     <table class="table table-sm table-hover table-bordered">
         <thead class="table-light">
             <tr>
                 <th>Alternatif</th>
-                <th class="text-center">Σ Lower</th>
-                <th class="text-center">Σ Middle</th>
-                <th class="text-center">Σ Upper</th>
+                <th class="text-center">V Lower</th>
+                <th class="text-center">V Middle</th>
+                <th class="text-center">V Upper</th>
             </tr>
         </thead>
         <tbody>
@@ -27,16 +27,16 @@
 <div class="row">
     <div class="col-md-6">
         <div class="alert alert-warning">
-            <strong>📊 Proses Agregasi Akhir:</strong><br>
+            <strong>Proses Preferensi:</strong><br>
             <small>Nilai fuzzy terbobot dari semua kriteria <strong>dijumlahkan</strong> untuk setiap
                 alternatif.<br><br>
-                Hasil agregasi ini akan menjadi input untuk tahap defuzzifikasi.</small>
+                Hasil preferensi fuzzy ini akan menjadi input untuk tahap defuzzifikasi.</small>
         </div>
     </div>
     <div class="col-md-6">
         <div class="alert alert-light border">
-            <strong>🔢 Formula Agregasi:</strong><br>
-            <small class="text-monospace">Total = (Σa, Σb, Σc) untuk semua kriteria yang ada</small>
+            <strong>Formula Preferensi:</strong><br>
+            <small class="text-monospace">V = (sum a, sum b, sum c) untuk semua kriteria yang ada</small>
         </div>
     </div>
 </div>

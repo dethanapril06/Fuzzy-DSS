@@ -107,8 +107,8 @@
                                     <span class="badge bg-primary rounded-circle me-2"
                                         style="min-width: 28px; max-height: 28px; display: flex; align-items: center; justify-content: center;">4</span>
                                     <div>
-                                        <strong>Agregasi Akhir</strong><br>
-                                        <small class="text-muted">Jumlahkan nilai fuzzy terbobot semua kriteria</small>
+                                        <strong>Preferensi</strong><br>
+                                        <small class="text-muted">Tentukan nilai preferensi fuzzy setiap alternatif</small>
                                     </div>
                                 </div>
                             </div>

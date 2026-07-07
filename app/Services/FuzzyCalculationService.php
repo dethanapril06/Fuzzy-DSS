@@ -5,7 +5,6 @@ namespace App\Services;
 use App\Models\Alternative;
 use App\Models\Assessment;
 use App\Models\Criteria;
-use App\Models\LinguisticScale;
 use App\Models\Result;
 use App\Models\ResultDetail;
 use App\Models\CalculationHistory;
@@ -32,11 +31,11 @@ class FuzzyCalculationService
         // 4. Fuzzy Weighted: Kalikan fuzzy value dengan bobot TFN criteria
         $weightedMatrix = $this->applyWeights($fuzzyMatrix, $criteria);
 
-        // 5. Final Aggregation: Jumlahkan nilai fuzzy terbobot untuk setiap alternatif
-        $finalAggregated = $this->finalAggregation($weightedMatrix, $alternatives);
+        // 5. Preferensi: Jumlahkan nilai fuzzy terbobot untuk setiap alternatif
+        $preferences = $this->calculatePreferences($weightedMatrix, $alternatives);
 
         // 6. Defuzzifikasi: Konversi nilai fuzzy ke crisp score menggunakan Centroid Method
-        $defuzzifiedScores = $this->defuzzify($finalAggregated);
+        $defuzzifiedScores = $this->defuzzify($preferences);
 
         // 7. Ranking: Urutkan alternatif berdasarkan skor
         $ranking = $this->ranking($defuzzifiedScores, $alternatives);
@@ -47,7 +46,8 @@ class FuzzyCalculationService
             'assessments' => $assessmentMatrix,
             'fuzzyMatrix' => $fuzzyMatrix,
             'weightedMatrix' => $weightedMatrix,
-            'finalAggregated' => $finalAggregated,
+            'preferences' => $preferences,
+            'finalAggregated' => $preferences,
             'defuzzifiedScores' => $defuzzifiedScores,
             'ranking' => $ranking,
         ];
@@ -173,12 +173,12 @@ class FuzzyCalculationService
     }
 
     /**
-     * Final Aggregation: Jumlahkan semua nilai fuzzy terbobot untuk setiap alternatif
-     * Formula: Total = Σ(Fuzzy_Value_i × Weight_i) untuk semua kriteria
+     * Preferensi: Jumlahkan semua nilai fuzzy terbobot untuk setiap alternatif.
+     * Formula: V = sum(Fuzzy_Value_i x Weight_i) untuk semua kriteria.
      */
-    private function finalAggregation($weightedMatrix, $alternatives)
+    private function calculatePreferences($weightedMatrix, $alternatives)
     {
-        $aggregated = [];
+        $preferences = [];
         
         foreach ($alternatives as $alt) {
             if (!isset($weightedMatrix[$alt->id])) {
@@ -197,19 +197,20 @@ class FuzzyCalculationService
                 $upper += $fuzzyValue['upper_bound'];
             }
             
-            $aggregated[$alt->id] = [
+            $preferences[$alt->id] = [
                 'alternative' => [
                     'id' => $alt->id,
                     'name' => $alt->name,
                     'code' => $alt->code,
                 ],
+                'preference_code' => 'V' . $alt->id,
                 'lower_bound' => $lower,
                 'middle_point' => $middle,
                 'upper_bound' => $upper,
             ];
         }
         
-        return $aggregated;
+        return $preferences;
     }
 
     /**
@@ -337,13 +338,13 @@ class FuzzyCalculationService
             'calculation_data' => json_encode($calculation['weightedMatrix']),
         ]);
         
-        // Step 4: Final Aggregation
+        // Step 4: Preferensi
         CalculationHistory::create([
             'result_id' => $resultId,
             'step_number' => 4,
-            'step_name' => 'Agregasi Akhir',
-            'description' => 'Menjumlahkan nilai fuzzy terbobot dari semua kriteria untuk setiap alternatif: Total = Σ(Fuzzy_i × Weight_i)',
-            'calculation_data' => json_encode($calculation['finalAggregated']),
+            'step_name' => 'Preferensi',
+            'description' => 'Menentukan nilai preferensi fuzzy setiap alternatif dengan menjumlahkan nilai fuzzy terbobot dari semua kriteria: V = sum(Fuzzy_i x Weight_i)',
+            'calculation_data' => json_encode($calculation['preferences']),
         ]);
         
         // Step 5: Defuzzifikasi

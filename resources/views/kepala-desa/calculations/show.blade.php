@@ -115,6 +115,13 @@
 
                 <!-- Step-by-Step Calculation -->
                 @foreach ($calculations->sortBy('step_number') as $calc)
+                    @php
+                        $stepName = $calc->step_number == 4 ? 'Preferensi' : $calc->step_name;
+                        $stepDescription =
+                            $calc->step_number == 4
+                                ? 'Menentukan nilai preferensi fuzzy setiap alternatif dengan menjumlahkan nilai fuzzy terbobot dari semua kriteria'
+                                : $calc->description;
+                    @endphp
                     <div class="card mb-3">
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex align-items-center justify-content-between" style="cursor: pointer;"
@@ -123,8 +130,8 @@
                                 <div class="d-flex align-items-center gap-2">
                                     <span class="badge bg-light text-primary fs-6">{{ $calc->step_number }}</span>
                                     <div>
-                                        <h5 class="mb-0">{{ $calc->step_name }}</h5>
-                                        <small class="text-white-50">{{ $calc->description }}</small>
+                                        <h5 class="mb-0">{{ $stepName }}</h5>
+                                        <small class="text-white-50">{{ $stepDescription }}</small>
                                     </div>
                                 </div>
                                 <i class="bi bi-chevron-down"></i>

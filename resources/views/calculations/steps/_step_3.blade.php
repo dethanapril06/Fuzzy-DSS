@@ -37,15 +37,8 @@
                                     $c = number_format($weighted['upper_bound'], 4);
                                     $weight = $weighted['weight'] ?? null;
                                 @endphp
-                                <code style="white-space: nowrap; font-size: 0.8rem;">{{ $a }}|{{ $b }}|{{ $c }}</code>
-                                @if (is_array($weight))
-                                    <div class="small text-muted mt-1">
-                                        W: {{ $weight['code'] ?? '-' }}
-                                        ({{ number_format($weight['lower_bound'], 2) }},
-                                        {{ number_format($weight['middle_point'], 2) }},
-                                        {{ number_format($weight['upper_bound'], 2) }})
-                                    </div>
-                                @endif
+                                <code
+                                    style="white-space: nowrap; font-size: 0.8rem;">{{ $a }}|{{ $b }}|{{ $c }}</code>
                             @else
                                 <span class="text-muted">-</span>
                             @endif

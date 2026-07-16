@@ -22,7 +22,7 @@ class Criteria extends Model
     ];
 
     protected $casts = [
-        'weight' => 'decimal:2',
+        'weight' => 'decimal:3',
         'weight_lower_bound' => 'decimal:2',
         'weight_middle_point' => 'decimal:2',
         'weight_upper_bound' => 'decimal:2',
@@ -54,5 +54,10 @@ class Criteria extends Model
         return collect([$tfn['lower_bound'], $tfn['middle_point'], $tfn['upper_bound']])
             ->map(fn ($value) => rtrim(rtrim(number_format($value, 2, '.', ''), '0'), '.'))
             ->implode(', ');
+    }
+
+    public function getWeightTextAttribute(): string
+    {
+        return rtrim(rtrim(number_format((float) $this->weight, 3, '.', ''), '0'), '.');
     }
 }

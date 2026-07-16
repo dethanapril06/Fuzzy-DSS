@@ -34,6 +34,10 @@
                             </div>
                         </div>
 
+                        @php
+                            $totalWeight = $criteria->sum(fn ($item) => (float) $item->weight);
+                        @endphp
+
                         <div class="table-responsive">
                             <!-- Table with stripped rows -->
                             <table class="table table-bordered table-striped datatable">
@@ -43,8 +47,8 @@
                                         <th>Nama</th>
                                         <th>Kode</th>
                                         <th>Tipe</th>
-                                        <th>Linguistik</th>
                                         <th>Bobot</th>
+                                        <th>Normalisasi Bobot</th>
                                         <th>Aksi</th>
                                     </tr>
                                 </thead>
@@ -61,8 +65,8 @@
                                                     <span class="badge bg-warning">Cost</span>
                                                 @endif
                                             </td>
-                                            <td>{{ $item->weightLinguisticScale->code ?? '-' }}</td>
-                                            <td>{{ $item->weight_tfn_text }}</td>
+                                            <td>{{ $item->weight_text }}</td>
+                                            <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 3) }}</td>
                                             <td>
                                                 <a href="{{ route('admin.criteria.edit', $item->id) }}"
                                                     class="btn btn-outline-warning btn-sm">
@@ -80,6 +84,16 @@
                                         </tr>
                                     @endforelse
                                 </tbody>
+                                @if ($criteria->isNotEmpty())
+                                    <tfoot>
+                                        <tr>
+                                            <th colspan="4" class="text-center">Total</th>
+                                            <th>{{ rtrim(rtrim(number_format($totalWeight, 3, '.', ''), '0'), '.') }}</th>
+                                            <th>{{ number_format($totalWeight > 0 ? 1 : 0, 3) }}</th>
+                                            <th></th>
+                                        </tr>
+                                    </tfoot>
+                                @endif
                             </table>
                             <!-- End Table with stripped rows -->
                         </div>

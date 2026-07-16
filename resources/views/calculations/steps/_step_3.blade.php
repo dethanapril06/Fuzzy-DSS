@@ -54,14 +54,14 @@
     <div class="col-md-6">
         <div class="alert alert-primary">
             <strong>Proses Fuzzy Terbobot:</strong><br>
-            <small>Setiap komponen fuzzy value dikalikan dengan <strong>bobot kriteria TFN</strong>.<br><br>
-                <strong>Formula:</strong> (a, b, c) x (w1, w2, w3) = (a x w1, b x w2, c x w3)</small>
+            <small>Setiap komponen fuzzy value dikalikan dengan <strong>bobot kriteria ternormalisasi</strong>.<br><br>
+                <strong>Formula:</strong> W = bobot / total bobot, lalu (a, b, c) x W = (a x W, b x W, c x W)</small>
         </div>
     </div>
     <div class="col-md-6">
         <div class="alert alert-secondary">
             <strong>Format Nilai:</strong><br>
-            <small>Setiap nilai: <code>a x w1 | b x w2 | c x w3</code> dimana W adalah bobot kriteria TFN</small>
+            <small>Setiap nilai: <code>a x W | b x W | c x W</code> dimana W adalah bobot kriteria ternormalisasi</small>
         </div>
     </div>
 </div>

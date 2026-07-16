@@ -67,24 +67,13 @@
                             </div>
 
                             <div class="row mb-3">
-                                <label for="weight_linguistic_scale_id" class="col-md-4 col-lg-3 col-form-label">Bobot</label>
+                                <label for="weight" class="col-md-4 col-lg-3 col-form-label">Bobot</label>
                                 <div class="col-md-8 col-lg-9">
-                                    <select name="weight_linguistic_scale_id"
-                                        class="form-select @error('weight_linguistic_scale_id') is-invalid @enderror"
-                                        id="weight_linguistic_scale_id">
-                                        <option value="">Pilih tingkat kepentingan</option>
-                                        @foreach ($linguisticScales as $scale)
-                                            <option value="{{ $scale->id }}"
-                                                {{ (int) old('weight_linguistic_scale_id') === $scale->id ? 'selected' : '' }}>
-                                                {{ $scale->code }} - {{ $scale->name }}
-                                                ({{ rtrim(rtrim(number_format($scale->lower_bound, 2, '.', ''), '0'), '.') }},
-                                                {{ rtrim(rtrim(number_format($scale->middle_point, 2, '.', ''), '0'), '.') }},
-                                                {{ rtrim(rtrim(number_format($scale->upper_bound, 2, '.', ''), '0'), '.') }})
-                                            </option>
-                                        @endforeach
-                                    </select>
-                                    <small class="form-text text-muted">Bobot kriteria dihitung dari nilai linguistik TFN.</small>
-                                    @error('weight_linguistic_scale_id')
+                                    <input type="number" name="weight"
+                                        class="form-control @error('weight') is-invalid @enderror" id="weight"
+                                        min="0.001" step="0.001" placeholder="Contoh: 7" value="{{ old('weight') }}">
+                                    <small class="form-text text-muted">Bobot normalisasi dihitung otomatis: bobot kriteria / total semua bobot.</small>
+                                    @error('weight')
                                         <div class="invalid-feedback">{{ $message }}</div>
                                     @enderror
                                 </div>

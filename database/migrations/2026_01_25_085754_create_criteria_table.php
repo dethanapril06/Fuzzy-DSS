@@ -20,7 +20,7 @@ return new class extends Migration
             $table->decimal('weight_lower_bound', 8, 2)->nullable();
             $table->decimal('weight_middle_point', 8, 2)->nullable();
             $table->decimal('weight_upper_bound', 8, 2)->nullable();
-            $table->decimal('weight', 8, 2); // Nilai crisp bobot dari centroid TFN
+            $table->decimal('weight', 8, 3); // Nilai bobot kriteria sebelum normalisasi
             $table->timestamps();
         });
     }

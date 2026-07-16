@@ -17,7 +17,7 @@ class CriteriaExport implements FromCollection, WithHeadings, WithMapping, WithS
      */
     public function collection()
     {
-        return Criteria::with('weightLinguisticScale')->orderBy('code')->get();
+        return Criteria::orderBy('code')->get();
     }
 
     /**
@@ -30,8 +30,8 @@ class CriteriaExport implements FromCollection, WithHeadings, WithMapping, WithS
             'Nama',
             'Kode',
             'Tipe',
-            'Linguistik',
             'Bobot',
+            'Normalisasi Bobot',
         ];
     }
 
@@ -40,19 +40,25 @@ class CriteriaExport implements FromCollection, WithHeadings, WithMapping, WithS
      */
     protected $row = 0;
 
+    protected ?float $totalWeight = null;
+
     /**
      * @param mixed $criteria
      * @return array
      */
     public function map($criteria): array
     {
+        if ($this->totalWeight === null) {
+            $this->totalWeight = (float) Criteria::sum('weight');
+        }
+
         return [
             ++$this->row,
             $criteria->name,
             $criteria->code,
             $criteria->type === 'benefit' ? 'Benefit' : 'Cost',
-            $criteria->weightLinguisticScale->code ?? '-',
-            $criteria->weight_tfn_text,
+            $criteria->weight_text,
+            number_format($this->totalWeight > 0 ? (float) $criteria->weight / $this->totalWeight : 0, 3),
         ];
     }
 

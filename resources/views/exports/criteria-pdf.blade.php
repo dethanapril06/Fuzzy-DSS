@@ -57,11 +57,14 @@
                 <th>Nama</th>
                 <th>Kode</th>
                 <th>Tipe</th>
-                <th>Linguistik</th>
                 <th>Bobot</th>
+                <th>Normalisasi Bobot</th>
             </tr>
         </thead>
         <tbody>
+            @php
+                $totalWeight = $criteria->sum(fn ($item) => (float) $item->weight);
+            @endphp
             @forelse($criteria as $index => $item)
                 <tr>
                     <td>{{ $index + 1 }}</td>
@@ -74,14 +77,21 @@
                             <span class="badge badge-warning">Cost</span>
                         @endif
                     </td>
-                    <td>{{ $item->weightLinguisticScale->code ?? '-' }}</td>
-                    <td>{{ $item->weight_tfn_text }}</td>
+                    <td>{{ $item->weight_text }}</td>
+                    <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 3) }}</td>
                 </tr>
             @empty
                 <tr>
                     <td colspan="6" style="text-align: center;">Tidak ada data</td>
                 </tr>
             @endforelse
+            @if ($criteria->isNotEmpty())
+                <tr>
+                    <td colspan="4" style="text-align: center; font-weight: bold;">Total</td>
+                    <td style="font-weight: bold;">{{ rtrim(rtrim(number_format($totalWeight, 3, '.', ''), '0'), '.') }}</td>
+                    <td style="font-weight: bold;">{{ number_format($totalWeight > 0 ? 1 : 0, 3) }}</td>
+                </tr>
+            @endif
         </tbody>
     </table>
 </body>

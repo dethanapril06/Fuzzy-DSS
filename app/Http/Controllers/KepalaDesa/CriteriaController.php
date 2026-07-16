@@ -12,7 +12,7 @@ class CriteriaController extends Controller
      */
     public function index()
     {
-        $criteria = Criteria::with('weightLinguisticScale')->orderBy('code')->get();
+        $criteria = Criteria::orderBy('code')->get();
         return view('kepala-desa.criteria.index', compact('criteria'));
     }
 
@@ -21,7 +21,7 @@ class CriteriaController extends Controller
      */
     public function show(string $id)
     {
-        $criterion = Criteria::with('weightLinguisticScale')->findOrFail($id);
+        $criterion = Criteria::findOrFail($id);
         return view('kepala-desa.criteria.show', compact('criterion'));
     }
 }

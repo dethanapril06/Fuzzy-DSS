@@ -19,7 +19,7 @@ class FuzzyCalculationService
     {
         // 1. Ambil semua data yang diperlukan
         $alternatives = Alternative::all();
-        $criteria = Criteria::with('weightLinguisticScale')->get();
+        $criteria = Criteria::all();
         $assessments = Assessment::with(['alternative', 'criteria', 'linguisticScale'])->get();
 
         // 2. Kelompokkan assessments berdasarkan alternative dan criteria
@@ -28,7 +28,7 @@ class FuzzyCalculationService
         // 3. Fuzzifikasi: Konversi nilai linguistik ke nilai fuzzy
         $fuzzyMatrix = $this->fuzzifyAssessments($assessmentMatrix, $assessments);
 
-        // 4. Fuzzy Weighted: Kalikan fuzzy value dengan bobot TFN criteria
+        // 4. Fuzzy Weighted: Kalikan fuzzy value dengan bobot kriteria ternormalisasi
         $weightedMatrix = $this->applyWeights($fuzzyMatrix, $criteria);
 
         // 5. Preferensi: Jumlahkan nilai fuzzy terbobot untuk setiap alternatif
@@ -121,49 +121,49 @@ class FuzzyCalculationService
 
 
     /**
-     * Fuzzy Weighted: Kalikan nilai fuzzy dengan bobot TFN criteria
+     * Fuzzy Weighted: Kalikan nilai fuzzy dengan bobot criteria ternormalisasi.
+     * Formula: normalized_weight = criteria_weight / total_criteria_weight.
      */
     private function applyWeights($fuzzyMatrix, $criteria)
     {
         $weightedMatrix = [];
         
-        // Buat array bobot TFN berdasarkan criteria ID
+        $totalWeight = $criteria->sum(fn ($crit) => (float) $crit->weight);
+
+        // Buat array bobot ternormalisasi berdasarkan criteria ID
         $weights = [];
         foreach ($criteria as $crit) {
+            $rawWeight = (float) $crit->weight;
+            $normalizedWeight = $totalWeight > 0 ? $rawWeight / $totalWeight : 0;
+
             $weights[$crit->id] = [
-                'linguistic' => $crit->weightLinguisticScale?->name,
-                'code' => $crit->weightLinguisticScale?->code,
-                'lower_bound' => (float) ($crit->weight_lower_bound ?? $crit->weight),
-                'middle_point' => (float) ($crit->weight_middle_point ?? $crit->weight),
-                'upper_bound' => (float) ($crit->weight_upper_bound ?? $crit->weight),
-                'centroid' => (float) $crit->weight,
+                'raw' => $rawWeight,
+                'total' => $totalWeight,
+                'normalized' => $normalizedWeight,
             ];
         }
         
-        // Kalikan setiap fuzzy value dengan bobot TFN criteria-nya
+        // Kalikan setiap fuzzy value dengan bobot ternormalisasi criteria-nya
         foreach ($fuzzyMatrix as $altId => $criteriaData) {
             $weightedMatrix[$altId] = [];
             
             foreach ($criteriaData as $critId => $fuzzyValue) {
                 $weight = $weights[$critId] ?? [
-                    'linguistic' => null,
-                    'code' => null,
-                    'lower_bound' => 1,
-                    'middle_point' => 1,
-                    'upper_bound' => 1,
-                    'centroid' => 1,
+                    'raw' => 0,
+                    'total' => $totalWeight,
+                    'normalized' => 0,
                 ];
                 
-                // Kalikan setiap elemen triangular (a, b, c) dengan bobot TFN (w1, w2, w3)
+                // Kalikan setiap elemen triangular (a, b, c) dengan bobot normalisasi
                 $weightedMatrix[$altId][$critId] = [
                     'alternative' => $fuzzyValue['alternative'],
                     'criteria' => $fuzzyValue['criteria'],
                     'linguistic' => $fuzzyValue['linguistic'],
                     'name' => $fuzzyValue['name'],
                     'code' => $fuzzyValue['code'],
-                    'lower_bound' => $fuzzyValue['lower_bound'] * $weight['lower_bound'],
-                    'middle_point' => $fuzzyValue['middle_point'] * $weight['middle_point'],
-                    'upper_bound' => $fuzzyValue['upper_bound'] * $weight['upper_bound'],
+                    'lower_bound' => $fuzzyValue['lower_bound'] * $weight['normalized'],
+                    'middle_point' => $fuzzyValue['middle_point'] * $weight['normalized'],
+                    'upper_bound' => $fuzzyValue['upper_bound'] * $weight['normalized'],
                     'weight' => $weight,
                 ];
             }
@@ -225,7 +225,6 @@ class FuzzyCalculationService
             // Centroid Method untuk Triangular Membership Function
             $centroid = ($data['lower_bound'] + $data['middle_point'] + $data['upper_bound']) / 3;
             
-            // Normalisasi ke range 0-100
             $defuzzified[$altId] = [
                 'alternative' => $data['alternative'],
                 'lower_bound' => $data['lower_bound'],
@@ -334,7 +333,7 @@ class FuzzyCalculationService
             'result_id' => $resultId,
             'step_number' => 3,
             'step_name' => 'Fuzzy Terbobot',
-            'description' => 'Mengalikan nilai fuzzy dengan bobot kriteria TFN: (a, b, c) x (w1, w2, w3) = (a x w1, b x w2, c x w3)',
+            'description' => 'Mengalikan nilai fuzzy dengan bobot kriteria ternormalisasi: bobot normalisasi = bobot kriteria / total bobot kriteria',
             'calculation_data' => json_encode($calculation['weightedMatrix']),
         ]);
         

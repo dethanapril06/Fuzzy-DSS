@@ -330,8 +330,15 @@ h6 {
 }
 
 @keyframes dropdown-animate {
-  0% { opacity: 0; transform: translateY(6px); }
-  100% { opacity: 1; transform: translateY(0); }
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /*--------------------------------------------------------------
@@ -370,6 +377,7 @@ h6 {
 }
 
 @media (min-width: 1200px) {
+
   #main,
   #footer {
     margin-left: 280px;
@@ -383,6 +391,7 @@ h6 {
 }
 
 @media (min-width: 1200px) {
+
   .toggle-sidebar #main,
   .toggle-sidebar #footer {
     margin-left: 0;
@@ -836,10 +845,21 @@ h6 {
   height: 4px;
 }
 
-.stat-card-primary::before { background: linear-gradient(90deg, #4154f1, #60a5fa); }
-.stat-card-info::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
-.stat-card-warning::before { background: linear-gradient(90deg, #f59e0b, #fbbf24); }
-.stat-card-success::before { background: linear-gradient(90deg, #10b981, #34d399); }
+.stat-card-primary::before {
+  background: linear-gradient(90deg, #4154f1, #60a5fa);
+}
+
+.stat-card-info::before {
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+}
+
+.stat-card-warning::before {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.stat-card-success::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+}
 
 .stat-card-body {
   padding: 1.4rem;

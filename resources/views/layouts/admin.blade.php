@@ -17,7 +17,7 @@
     <!-- Google Fonts -->
     <link href="https://fonts.gstatic.com" rel="preconnect">
     <link
-        href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Nunito:300,300i,400,400i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i"
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
         rel="stylesheet">
 
     <!-- Vendor CSS Files -->
@@ -47,9 +47,9 @@
     <header id="header" class="header fixed-top d-flex align-items-center">
 
         <div class="d-flex align-items-center justify-content-between">
-            <a href="index.html" class="logo d-flex align-items-center">
-                {{-- <img src="{{ asset('template/assets/img/logo.png') }}" alt=""> --}}
-                <span class="d-none d-lg-block fs-5">FDSS Intervensi Stunting</span>
+            <a href="{{ route('admin.dashboard') }}" class="logo d-flex align-items-center">
+                <img src="{{ asset('template/assets/img/logo.png') }}" alt="Logo" class="me-2" style="max-height: 28px;" onerror="this.style.display='none'">
+                <span class="d-none d-lg-block fs-5 fw-bold" style="color: #012970; font-family: 'Nunito', sans-serif;">Fuzzy DSS</span>
             </a>
             <i class="bi bi-list toggle-sidebar-btn"></i>
         </div><!-- End Logo -->

@@ -74,8 +74,8 @@
 
                     <a class="nav-link nav-profile d-flex align-items-center pe-0" href="#"
                         data-bs-toggle="dropdown">
-                        <img src="{{ asset('template/assets/img/profile-img.jpg') }}" alt="Profile"
-                            class="rounded-circle">
+                        <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=4154f1&color=ffffff&bold=true"
+                            alt="{{ Auth::user()->name }}" class="rounded-circle">
                         <span class="d-none d-md-block dropdown-toggle ps-2">{{ Auth::user()->name }}</span>
                     </a><!-- End Profile Iamge Icon -->
 

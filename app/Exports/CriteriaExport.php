@@ -58,7 +58,7 @@ class CriteriaExport implements FromCollection, WithHeadings, WithMapping, WithS
             $criteria->code,
             $criteria->type === 'benefit' ? 'Benefit' : 'Cost',
             $criteria->weight_text,
-            number_format($this->totalWeight > 0 ? (float) $criteria->weight / $this->totalWeight : 0, 3),
+            number_format($this->totalWeight > 0 ? (float) $criteria->weight / $this->totalWeight : 0, 2),
         ];
     }
 

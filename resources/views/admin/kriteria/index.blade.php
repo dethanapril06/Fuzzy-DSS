@@ -66,7 +66,7 @@
                                                 @endif
                                             </td>
                                             <td>{{ $item->weight_text }}</td>
-                                            <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 3) }}</td>
+                                            <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 2) }}</td>
                                             <td>
                                                 <a href="{{ route('admin.criteria.edit', $item->id) }}"
                                                     class="btn btn-outline-warning btn-sm">
@@ -88,8 +88,8 @@
                                     <tfoot>
                                         <tr>
                                             <th colspan="4" class="text-center">Total</th>
-                                            <th>{{ rtrim(rtrim(number_format($totalWeight, 3, '.', ''), '0'), '.') }}</th>
-                                            <th>{{ number_format($totalWeight > 0 ? 1 : 0, 3) }}</th>
+                                            <th>{{ rtrim(rtrim(number_format($totalWeight, 2, '.', ''), '0'), '.') }}</th>
+                                            <th>{{ number_format($totalWeight > 0 ? 1 : 0, 2) }}</th>
                                             <th></th>
                                         </tr>
                                     </tfoot>

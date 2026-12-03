@@ -58,6 +58,6 @@ class Criteria extends Model
 
     public function getWeightTextAttribute(): string
     {
-        return rtrim(rtrim(number_format((float) $this->weight, 3, '.', ''), '0'), '.');
+        return rtrim(rtrim(number_format((float) $this->weight, 2, '.', ''), '0'), '.');
     }
 }

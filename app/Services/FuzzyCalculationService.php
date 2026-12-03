@@ -134,7 +134,7 @@ class FuzzyCalculationService
         $weights = [];
         foreach ($criteria as $crit) {
             $rawWeight = (float) $crit->weight;
-            $normalizedWeight = $totalWeight > 0 ? $rawWeight / $totalWeight : 0;
+            $normalizedWeight = $totalWeight > 0 ? round($rawWeight / $totalWeight, 2) : 0;
 
             $weights[$crit->id] = [
                 'raw' => $rawWeight,

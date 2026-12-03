@@ -78,7 +78,7 @@
                         @endif
                     </td>
                     <td>{{ $item->weight_text }}</td>
-                    <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 3) }}</td>
+                    <td>{{ number_format($totalWeight > 0 ? (float) $item->weight / $totalWeight : 0, 2) }}</td>
                 </tr>
             @empty
                 <tr>
@@ -88,8 +88,8 @@
             @if ($criteria->isNotEmpty())
                 <tr>
                     <td colspan="4" style="text-align: center; font-weight: bold;">Total</td>
-                    <td style="font-weight: bold;">{{ rtrim(rtrim(number_format($totalWeight, 3, '.', ''), '0'), '.') }}</td>
-                    <td style="font-weight: bold;">{{ number_format($totalWeight > 0 ? 1 : 0, 3) }}</td>
+                    <td style="font-weight: bold;">{{ rtrim(rtrim(number_format($totalWeight, 2, '.', ''), '0'), '.') }}</td>
+                    <td style="font-weight: bold;">{{ number_format($totalWeight > 0 ? 1 : 0, 2) }}</td>
                 </tr>
             @endif
         </tbody>
